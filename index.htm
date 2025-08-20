@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><title>IslomUmmati</title><link rel='stylesheet' href='style.css'></head><body><h1>IslomUmmati - Bosh sahifa</h1></body></html>",
+    "quran.html": "<!DOCTYPE html><html><head><title>Qur'on</title><link rel='stylesheet' href='style.css'></head><body><h1>Qur'on sahifasi</h1></body></html>",
+    "hadith.html": "<!DOCTYPE html><html><head><title>Hadis</title><link rel='stylesheet' href='style.css'></head><body><h1>Hadis sahifasi</h1></body></html>",
+    "articles.html": "<!DOCTYPE html><html><head><title>Maqolalar</title><link rel='stylesheet' href='style.css'></head><body><h1>Maqolalar ro'yxati</h1></body></html>",
+    "namoz.html": "<!DOCTYPE html><html><head><title>Namoz</title><link rel='stylesheet' href='style.css'></head><body><h1>Namoz haqida maqola</h1></body></html>",
+    "ilm.html": "<!DOCTYPE html><html><head><title>Ilm</title><link rel='stylesheet' href='style.css'></head><body><h1>Ilm haqida maqola</h1></body></html>",
+    "rizq.html": "<!DOCTYPE html><html><head><title>Rizq</title><link rel='stylesheet' href='style.css'></head><body><h1>Rizq haqida maqola</h1></body></html>",
+    "downloads.html": "<!DOCTYPE html><html><head><title>Yuklash</title><link rel='stylesheet' href='style.css'></head><body><h1>PDF yuklab olish</h1></body></html>",
+    "contact.html": "<!DOCTYPE html><html><head><title>Aloqa</title><link rel='stylesheet' href='style.css'></head><body><h1>Biz bilan bog‘lanish</h1></body></html>",
+    "comments.html": "<!DOCTYPE html><html><head><title>Izohlar</title><link rel='stylesheet' href='style.css'></head><body><h1>Izohlar</h1></body></html>",
+    "style.css": "body { font-family: sans-serif; background-color: #f9f9f9; color: #333; padding: 20px; } h1 { color: #006666; }"
+}
+
+# Fayllarni saqlash
+folder_path = "/mnt/data/IslomUmmati"
+os.makedirs(folder_path, exist_ok=True)
+
+for filename, content in project_files.items():
+    with open(os.path.join(folder_path, filename), "w", encoding="utf-8") as f:
+        f.write(content)
+
+# Zip faylni yaratish
+zip_path = "/mnt/data/IslomUmmati.zip"
+with zipfile.ZipFile(zip_path, "w") as zipf:
+    for filename in project_files:
+        zipf.write(os.path.join(folder_path, filename), arcname=filename)
+
+zip_path
